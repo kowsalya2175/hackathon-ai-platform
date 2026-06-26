@@ -1,0 +1,17 @@
+/* Supplementary Design Tokens & Engineering Styles */
+
+:root {
+  --color-primary: #172B36;     /* Oceanic Noir */
+  --color-secondary: #114C5A;   /* Teal Dark */
+  --color-accent: #FF9932;      /* Accent Orange */
+  --color-card: #D9E8E2;        /* Card Adaptation Tint */
+  --color-bg-light: #F1F6F4;    /* Light Contrast Background */
+}
+
+/* Glassmorphism Presets */
+.glass-panel {
+  background: rgba(23, 43, 54, 0.65);
+  border: 1px solid rgba(217, 232, 226, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}

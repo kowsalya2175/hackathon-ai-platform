@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --color-oceanic-noir: #172B36;
+  --color-teal-dark: #114C5A;
+  --color-accent-orange: #FF9932;
+  --color-card-light: #D9E8E2;
+  --color-bg-light: #F1F6F4;
+  
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-sans: var(--font-inter), sans-serif;
+  
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.05); }
+  }
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+:root {
+  --background: #172B36;
+  --foreground: #F1F6F4;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities for Premium Engineering Aesthetics */
+.engineering-grid {
+  background-image: 
+    linear-gradient(to right, rgba(217, 232, 226, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 232, 226, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.engineering-grid-fine {
+  background-image: 
+    linear-gradient(to right, rgba(217, 232, 226, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 232, 226, 0.015) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.glow-card {
+  position: relative;
+  background: rgba(17, 76, 90, 0.15);
+  border: 1px solid rgba(217, 232, 226, 0.08);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(45deg, transparent, rgba(255, 153, 50, 0.15), transparent);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  border-color: rgba(255, 153, 50, 0.3);
+  box-shadow: 0 0 20px rgba(255, 153, 50, 0.08);
+}
+
+.glow-text-orange {
+  text-shadow: 0 0 15px rgba(255, 153, 50, 0.4);
+}
+
+.glow-text-teal {
+  text-shadow: 0 0 15px rgba(17, 76, 90, 0.6);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #172B36;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 232, 226, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 153, 50, 0.3);
+}
+
+/* Accessible outline styling */
+*:focus-visible {
+  outline: 2px solid #FF9932;
+  outline-offset: 4px;
+}
+
+/* Staggered Fade In Up animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Unique Rotating Border Beam Effect */
+@keyframes rotate-border {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.glow-border-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-border-beam::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg, transparent 40%, #FF9932 50%, transparent 60%);
+  animation: rotate-border 6s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.glow-border-beam::after {
+  content: '';
+  position: absolute;
+  inset: 1px; /* border thickness */
+  background: #172B36; /* matches container background */
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glow-border-beam > * {
+  position: relative;
+  z-index: 10;
+}
